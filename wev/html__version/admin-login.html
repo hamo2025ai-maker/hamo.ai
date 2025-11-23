@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - HAMO AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-black flex items-center justify-center p-4 relative overflow-hidden font-mono">
+    
+    <div class="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[size:100%_4px] pointer-events-none z-10 opacity-20"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,50,0,0.2),black)] z-0"></div>
+
+    <div class="relative z-20 w-full max-w-md">
+        <div class="bg-slate-900/80 backdrop-blur-xl p-8 rounded border border-emerald-900/50 shadow-[0_0_100px_rgba(16,185,129,0.1)] relative">
+            <!-- Decorative Corners -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-emerald-500"></div>
+            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-emerald-500"></div>
+            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-emerald-500"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-emerald-500"></div>
+
+            <div class="flex justify-center mb-8">
+                <div class="p-4 bg-emerald-900/20 rounded-full border border-emerald-500/30 animate-pulse">
+                    <i data-lucide="fingerprint" class="w-12 h-12 text-emerald-500"></i>
+                </div>
+            </div>
+
+            <h1 class="text-3xl text-center mb-2 text-white tracking-widest">TOP SECRET</h1>
+            <p class="text-emerald-700 text-center text-[10px] mb-8 uppercase tracking-[0.3em]">
+                Clearance Level 5 Required
+            </p>
+
+            <form id="admin-login-form" class="space-y-6">
+                <div class="relative group">
+                    <div class="relative flex items-center bg-black rounded border border-slate-800 focus-within:border-emerald-500 transition-colors">
+                        <i data-lucide="lock" class="w-5 h-5 text-slate-600 ml-3"></i>
+                        <input type="password" id="admin-pass" class="w-full bg-transparent p-4 text-white outline-none font-mono text-sm placeholder:text-slate-700" placeholder="ENTER ENCRYPTION KEY" autofocus>
+                        <button type="button" id="toggle-pass" class="p-3 text-slate-600 hover:text-white">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full py-4 bg-emerald-900/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-400 hover:text-white font-mono text-sm rounded transition-all flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                    INITIATE HANDSHAKE
+                </button>
+            </form>
+        </div>
+
+        <div class="mt-8 text-center font-mono text-[10px] text-slate-600">
+            SECURE CONNECTION: ENCRYPTED (AES-256-GCM)<br>
+            IP: 127.0.0.1
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        document.getElementById('toggle-pass').addEventListener('click', function() {
+            const input = document.getElementById('admin-pass');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                // Reset icon would require recreating it or toggling class if using FontAwesome, for Lucide just re-render or basic toggle logic
+            } else {
+                input.type = 'password';
+            }
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass').value;
+            const btn = document.getElementById('submit-btn');
+            
+            // Loading state
+            btn.innerHTML = `<span class="w-4 h-4 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></span> DECRYPTING...`;
+            
+            setTimeout(() => {
+                if(pass === "hala_moatsm2008/2010!@#") {
+                    localStorage.setItem('adminSession', 'true');
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    alert("UNAUTHORIZED ACCESS DETECTED");
+                    btn.innerHTML = "INITIATE HANDSHAKE";
+                }
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

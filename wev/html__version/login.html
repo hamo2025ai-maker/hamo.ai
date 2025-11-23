@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hamo AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0a0a0a',
+                        primary: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center p-4 relative overflow-hidden font-sans">
+
+    <!-- Background Effects -->
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,0,0.03)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.1),transparent_70%)] pointer-events-none"></div>
+
+    <div class="w-full max-w-md bg-black/80 border border-green-900/50 rounded-2xl p-8 backdrop-blur-xl shadow-[0_0_50px_rgba(16,185,129,0.1)] relative z-10">
+        <div class="flex justify-center mb-8">
+            <div class="flex items-center gap-2 text-2xl font-bold tracking-tighter">
+                <i data-lucide="shield-check" class="text-green-500 w-8 h-8"></i>
+                HAMO<span class="text-green-500">AI</span>
+            </div>
+        </div>
+
+        <h2 id="form-title" class="text-xl font-bold text-center mb-6 text-green-400">
+            CLIENT PORTAL ACCESS
+        </h2>
+
+        <form id="auth-form" class="space-y-4">
+            <div id="name-field" class="space-y-2 hidden">
+                <label class="text-xs text-green-700 uppercase font-bold tracking-widest">Full Name</label>
+                <div class="relative">
+                    <i data-lucide="user" class="absolute left-3 top-3 w-4 h-4 text-gray-500"></i>
+                    <input type="text" placeholder="John Doe" class="w-full bg-black border border-green-900/50 rounded p-3 pl-10 text-white focus:border-green-500 focus:outline-none transition-colors">
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs text-green-700 uppercase font-bold tracking-widest">Phone Number</label>
+                <div class="relative">
+                    <i data-lucide="smartphone" class="absolute left-3 top-3 w-4 h-4 text-gray-500"></i>
+                    <input type="tel" placeholder="+1 234 567 890" class="w-full bg-black border border-green-900/50 rounded p-3 pl-10 text-white focus:border-green-500 focus:outline-none transition-colors">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-black font-bold py-4 rounded transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2 mt-4">
+                <span id="btn-text">ACCESS SYSTEM</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </form>
+
+        <div class="mt-6 text-center text-sm text-gray-500">
+            <span id="toggle-text">Don't have access?</span>
+            <button id="toggle-auth" class="text-green-500 hover:text-green-400 font-bold underline decoration-green-500/30 ml-1">
+                Register Now
+            </button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let isLogin = true;
+        const toggleBtn = document.getElementById('toggle-auth');
+        const formTitle = document.getElementById('form-title');
+        const btnText = document.getElementById('btn-text');
+        const nameField = document.getElementById('name-field');
+        const toggleText = document.getElementById('toggle-text');
+        const authForm = document.getElementById('auth-form');
+
+        toggleBtn.addEventListener('click', () => {
+            isLogin = !isLogin;
+            
+            if (isLogin) {
+                formTitle.textContent = "CLIENT PORTAL ACCESS";
+                btnText.textContent = "ACCESS SYSTEM";
+                nameField.classList.add('hidden');
+                toggleText.textContent = "Don't have access?";
+                toggleBtn.textContent = "Register Now";
+            } else {
+                formTitle.textContent = "NEW CLIENT REGISTRATION";
+                btnText.textContent = "INITIALIZE ACCOUNT";
+                nameField.classList.remove('hidden');
+                toggleText.textContent = "Already registered?";
+                toggleBtn.textContent = "Login Here";
+            }
+        });
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(isLogin ? "Logging in..." : "Registering...");
+            // Redirect to index for demo
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>
